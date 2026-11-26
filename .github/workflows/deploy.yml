@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 仓库不提交 lockfile，使用 npm install 解析依赖
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install --no-fund --no-audit
       - run: npm run build
       # enablement: 仓库尚未开启 Pages 时自动开启，并把来源设为 GitHub Actions
       - uses: actions/configure-pages@v5
