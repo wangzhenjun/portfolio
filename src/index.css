@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbfbfa;
+  --color-card: #ffffff;
+  --color-line: #e6e6e3;
+  --color-line-strong: #d4d4d0;
+  --color-ink: #18181b;
+  --color-ink-2: #52525b;
+  --color-ink-3: #8b8b94;
+  --color-accent: #2453d6;
+  --color-accent-soft: #eef2fd;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3c7;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, #d4d4d0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@layer components {
+  .md-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--color-ink-2);
+  }
+  .md-body h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .md-body h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .md-body p {
+    margin: 0.5rem 0;
+  }
+  .md-body ul,
+  .md-body ol {
+    margin: 0.5rem 0;
+    padding-left: 1.4rem;
+  }
+  .md-body ul {
+    list-style: disc;
+  }
+  .md-body ol {
+    list-style: decimal;
+  }
+  .md-body li {
+    margin: 0.3rem 0;
+  }
+  .md-body strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .md-body code {
+    border-radius: 4px;
+    background: var(--color-paper);
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--color-ink);
+  }
+  .md-body pre {
+    margin: 1rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-paper);
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .md-body pre code {
+    background: transparent;
+    padding: 0;
+  }
+  .md-body table {
+    margin: 1rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .md-body th {
+    border-bottom: 1px solid var(--color-line-strong);
+    background: var(--color-paper);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .md-body td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+  }
+  .md-body blockquote {
+    margin: 0.75rem 0;
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1rem;
+  }
+  .md-body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
+}
